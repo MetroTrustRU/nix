@@ -49,5 +49,5 @@
 
   programs.bash.enableCompletion = true;
 
-  system.stateVersion = "26";
+  system.stateVersion = "24.11";
 }
