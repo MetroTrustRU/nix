@@ -10,7 +10,6 @@
   outputs = { self, nixpkgs, home-manager, ... }: {
     nixosConfigurations."nixos-pc" = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
       modules = [
         ./configuration.nix
         home-manager.nixosModules.home-manager
@@ -23,8 +22,7 @@
     };
 
     homeConfigurations.metro = home-manager.lib.homeManagerConfiguration {
-      inputs = inputs;
-      inherit (nixpkgs) lib;
+      inherit nixpkgs home-manager;
       system = "x86_64-linux";
       homeUsername = "metro";
       homeDirectory = "/home/metro";
