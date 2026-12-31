@@ -29,74 +29,110 @@
     fastfetch
   '';
 
-  # --- Hyprland (стандартный hyprland.conf) ---
-  home.file.".config/hypr/hyprland.conf".text = ''
-    monitor = ,preferred,auto,1
+  # --- Hyprland (Lua конфиг, актуальный синтаксис) ---
+  home.file.".config/hypr/hyprland.lua".text = ''
+    -- Hyprland Lua config (актуальный синтаксис)
+    -- Запуск: hyprland -c ~/.config/hypr/hyprland.lua (если поддерживается вашей сборкой)
 
-    input {
-        follow_mouse = 1
-        touchpad {
-            natural_scroll = true
-            tap-to-click = true
-        }
-    }
+    hl.monitor({
+        output   = "preferred",
+        mode     = "auto",
+        position = "auto",
+        scale    = 1,
+    })
 
-    general {
-        gaps_in = 5
-        gaps_out = 10
-        border_size = 2
-        col.active_border = rgba(00ff00ff) rgba(0000ffff) 45deg
-        col.inactive_border = rgba(595959aa) rgba(595959aa) 45deg
-        layout = dwindle
-    }
+    hl.input({
+        follow_mouse = 1,
+        touchpad = {
+            natural_scroll = true,
+            tap_to_click = true,
+        },
+    })
 
-    decoration {
-        rounding = 5
-        col.shadow = #000000aa
-        shadow_range = 4
-        shadow_render_power = 3
-    }
+    hl.config({
+        general = {
+            gaps_in = 5,
+            gaps_out = 10,
+            border_size = 2,
+            col = {
+                active_border   = { colors = {"rgba(00ff00ff)", "rgba(0000ffff)"}, angle = 45 },
+                inactive_border = "rgba(595959aa)",
+            },
+            layout = "dwindle",
+        },
+        decoration = {
+            rounding = 5,
+            col = {
+                shadow = "#000000aa",
+            },
+            shadow = {
+                range = 4,
+                render_power = 3,
+            },
+        },
+        blur = {
+            enabled = true,
+            size = 3,
+            passes = 1,
+        },
+        animations = {
+            enabled = true,
+        },
+        dwindle = {
+            pseudotile = true,
+            preserve_split = false,
+        },
+        misc = {
+            force_default_wallpaper = 0,
+            enable_echo = 1,
+            hide_cursor_touch = true,
+        },
+    })
 
-    blur {
-        enabled = true
-        size = 3
-        passes = 1
-    }
+    hl.animation({
+        leaf = "windows",
+        enabled = true,
+        speed = 7,
+        bezier = "default",
+    })
 
-    animations {
-        enabled = true
-        bezier = myBezier, 0.05, 0.9, 0.1, 1.05
-        animation = windows, 1, 7, myBezier
-        animation = windowsOut, 1, 7, default, popin 80%
-        animation = border, 1, 10, default
-        animation = fade, 1, 7, default
-        animation = workspaces, 1, 6, default
-    }
+    hl.animation({
+        leaf = "fade",
+        enabled = true,
+        speed = 7,
+        bezier = "default",
+    })
 
-    dwindle {
-        pseudotile = true
-        preserve_split = false
-    }
+    hl.animation({
+        leaf = "workspaces",
+        enabled = true,
+        speed = 6,
+        bezier = "default",
+    })
 
-    misc {
-        force_default_wallpaper = 0
-        enable_echo = 1
-        hide_cursor_touch = true
-    }
+    hl.bind("SUPER + Return", hl.dsp.exec_cmd("kitty"))
+    hl.bind("SUPER + Q", hl.dsp.exec_cmd("firefox"))
+    hl.bind("SUPER + E", hl.dsp.exec_cmd("hyprlock"))
+    hl.bind("SUPER + R", hl.dsp.exec_cmd("rofi -show drun"))
+    hl.bind("SUPER + C", hl.dsp.killactive())
+    hl.bind("SUPER + V", hl.dsp.togglefloating())
+    hl.bind("SUPER + E", hl.dsp.exit())
 
-    bind = SUPER, Return, exec, kitty
-    bind = SUPER, Q, exec, firefox
-    bind = SUPER, E, exec, hyprlock
-    bind = SUPER, R, exec, rofi -show drun
-    bind = SUPER, C, killactive,
-    bind = SUPER, V, togglefloating,
-    bind = SUPER, E, exit, exit
-
-    workspace = 1:default
-    workspace = 2:web
-    workspace = 3:code
-    workspace = 4:chat
-    workspace = 5:media
+    hl.workspace({
+        name = "1:default",
+    })
+    hl.workspace({
+        name = "2:web",
+    })
+    hl.workspace({
+        name = "3:code",
+    })
+    hl.workspace({
+        name = "4:chat",
+    })
+    hl.workspace({
+        name = "5:media",
+    })
   '';
 
   # --- Waybar ---

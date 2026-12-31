@@ -31,10 +31,6 @@
   programs.kitty.enable = true;
   environment.systemPackages = with pkgs; [ firefox nvim ];
 
-  # Home Manager
-  programs.home-manager.enable = true;
-  home-manager.users.metro = import ./home.nix;
-
   # Пользователь metro с fish
   users.users.metro = {
     isNormalUser = true;
@@ -53,5 +49,5 @@
 
   programs.bash.enableCompletion = true;
 
-  system.stateVersion = "24.11";
+  system.stateVersion = "26";
 }
