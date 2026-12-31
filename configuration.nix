@@ -27,18 +27,9 @@
   services.xserver.xwayland.enable = true;
   wayland.enable = true;
 
-  programs.hyprland.enable = true;
-
-  # Терминал и браузер
-  programs.kitty.enable = true;
-  environment.systemPackages = with pkgs; [ firefox ];
-
-  # Локаль и время
-  i18n.defaultLocale = "ru_RU.UTF-8";
-  console.keyMap = "ru";
-  console.useXkbConfig = true;
-  time.timeZone = "Europe/Moscow";
-  time.ntp.enable = true;
+  # Home Manager
+  programs.home-manager.enable = true;
+  home-manager.users.metro = import ./home.nix;
 
   # Пользователь metro с fish
   users.users.metro = {
@@ -48,6 +39,13 @@
     shell = pkgs.fish;
   };
   users.defaultUserShell = pkgs.fish;
+
+  # Локаль и время
+  i18n.defaultLocale = "ru_RU.UTF-8";
+  console.keyMap = "ru";
+  console.useXkbConfig = true;
+  time.timeZone = "Europe/Moscow";
+  time.ntp.enable = true;
 
   programs.bash.enableCompletion = true;
 
