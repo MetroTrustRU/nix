@@ -27,6 +27,10 @@
   services.xserver.xwayland.enable = true;
   wayland.enable = true;
 
+  # Терминал, редактор, браузер (системные пакеты)
+  programs.kitty.enable = true;
+  environment.systemPackages = with pkgs; [ firefox nvim ];
+
   # Home Manager
   programs.home-manager.enable = true;
   home-manager.users.metro = import ./home.nix;

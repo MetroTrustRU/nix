@@ -14,6 +14,7 @@
     hyprlock
     kitty
     firefox
+    nvim
     # v2rayn — приложение только для Windows, нативно на NixOS нет.
     # Для Linux используйте пакет v2ray или v2ray-core, если нужен прокси.
   ];
@@ -28,7 +29,7 @@
     fastfetch
   '';
 
-  # --- Hyprland ---
+  # --- Hyprland (стандартный hyprland.conf) ---
   home.file.".config/hypr/hyprland.conf".text = ''
     monitor = ,preferred,auto,1
 
@@ -90,7 +91,6 @@
     bind = SUPER, C, killactive,
     bind = SUPER, V, togglefloating,
     bind = SUPER, E, exit, exit
-    bind = SUPER, Q, exit,
 
     workspace = 1:default
     workspace = 2:web
